@@ -20,8 +20,8 @@ input,select{width:100%;min-height:46px;padding:.6rem .8rem;margin:.3rem 0 .8rem
 .narrow{max-width:520px}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;align-items:start}
 #steps li{margin:.5rem 0}#steps li.now{font-weight:800;color:var(--green)}
 [hidden]{display:none!important}:focus-visible{outline:3px solid #d98b7b;outline-offset:2px}
-section.hero{margin:.5rem 1rem;width:auto}
-@media(min-width:992px){section.hero{margin-inline:auto;width:928px}}
+section.frame{margin:.5rem 1.5rem;width:auto}
+@media(min-width:992px){section.frame{margin-inline:auto;width:928px}}
 nav{flex-wrap:wrap;gap:.6rem}.links{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
 .links a{font-size:.95rem}.links .btn{min-width:0;margin:0;padding:.4rem .9rem}
 .slide-hint{text-align:center;color:var(--green);font-weight:600}
