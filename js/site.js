@@ -9,4 +9,5 @@
   const [main, storyUrl, ...extras] = await Promise.all([d.main, d.storyPhoto, ...(d.extras || [])].map(photoUrl));
   document.title = `${d.p1} & ${d.p2}`;
   document.getElementById("site").innerHTML = renderWedding({ ...d, storyUrl }, w.design, main, extras);
+  rsvpForm(slug, d, w.full);
 })();

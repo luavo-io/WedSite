@@ -49,7 +49,7 @@ async function upload(input) {
 loadMine().then(mine => {
   m = mine;
   if (!m.pack) { location.href = "account.html"; return; }
-  if (m.pack === "essential") $("meals").remove();
+  if (m.pack === "essential") { $("meals").remove(); form.querySelector('[data-photo="extras"]').parentElement.remove(); }
   for (const el of form.elements) {
     if (!el.name) continue;
     if (el.type === "checkbox") el.checked = !!m.data[el.name];
