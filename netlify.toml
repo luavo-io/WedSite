@@ -1,2 +1,7 @@
 [build]
   publish = "."
+
+[[redirects]]
+  from = "/wedding/*"
+  to = "/site.html"
+  status = 200
