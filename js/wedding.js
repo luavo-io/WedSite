@@ -1,0 +1,12 @@
+loadMine().then(async m => {
+  const d = m.data;
+  if (!ready(d)) { location.href = "create-wedding.html"; return; }
+  const [main, storyUrl, ...extras] = await Promise.all([d.main, d.storyPhoto, ...(d.extras || [])].map(photoUrl));
+  const draw = design => $("site").innerHTML = renderWedding({ ...d, storyUrl }, design, main, extras);
+  $("design").value = m.design; draw(m.design);
+  $("design").onchange = async e => {
+    draw(e.target.value);
+    const { error } = await db.from("weddings").update({ design: e.target.value }).eq("user_id", m.uid);
+    $("msg").textContent = error ? error.message : "Design saved";
+  };
+}).catch(e => $("msg").textContent = e.message);
