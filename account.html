@@ -1,0 +1,12 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My account | WedSite</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body>
+<nav><a class="logo" href="index.html">WedSite</a><span><a href="index.html#pricing">Pricing</a> &nbsp; <a href="account.html">My account</a></span></nav><section class="narrow"><h1>Your account</h1><p id="msg" class="notice" role="status" hidden></p>
+<form id="auth" hidden><label>Name (new accounts)<input id="name" autocomplete="name"></label><label>Email<input id="email" type="email" required autocomplete="email"></label><label>Password<input id="password" type="password" minlength="8" autocomplete="current-password"></label>
+<button class="btn" value="login">Log in</button> <button class="btn" value="register">Register</button> <button class="btn" value="reset" formnovalidate>Reset password</button></form>
+<form id="newpw" hidden><label>New password<input id="password2" type="password" minlength="8" required></label><button class="btn">Save password</button></form>
+<div id="dash" hidden><p id="who"></p><p id="pkg"></p>
+<form id="profile"><label>Your name<input id="fullname" maxlength="100"></label><button class="btn">Save name</button></form>
+<h2>Test checkout</h2><p>No money is taken. These are test purchases only.</p><div id="buy"></div><h3>Test orders</h3><ul id="orders"></ul>
+<p><a id="datareq">Request my data or account deletion</a></p><button class="btn" id="logout">Log out</button></div></section><footer><p><a href="legal.html#privacy">Privacy policy</a> &nbsp; <a href="legal.html#terms">Terms and conditions</a></p><p>Contact: <a id="contact"></a></p></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="js/config.js"></script><script src="js/common.js"></script>
+<script>$("contact").textContent=C.contactEmail;$("contact").href="mailto:"+C.contactEmail;</script><script src="js/account.js"></script></body></html>
