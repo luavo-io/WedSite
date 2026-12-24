@@ -10,4 +10,5 @@
   document.title = `${d.p1} & ${d.p2}`;
   document.getElementById("site").innerHTML = renderWedding({ ...d, storyUrl }, w.design, main, extras);
   rsvpForm(slug, d, w.full);
+  if (w.full) await showPosts(slug);
 })();
