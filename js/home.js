@@ -1,11 +1,12 @@
+document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
+  const g = b.dataset.g;
+  document.querySelectorAll(`[data-g="${g}"]`).forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+  document.querySelectorAll(`[data-p="${g}"]`).forEach((p, i) => p.hidden = i != b.dataset.i);
+});
+const days = Math.max(0, Math.ceil((new Date("2027-08-14T00:00") - new Date()) / 864e5));
+document.querySelectorAll(".days").forEach(e => e.textContent = days);
 getPackages().then(list => {
   if (!list.length) return;
   $("from").textContent = money(Math.min(...list.map(p => p.price_pence)));
-  $("prices").replaceChildren(...list.map(p => {
-    const d = document.createElement("div"); d.className = "card";
-    d.innerHTML = '<h3></h3><p class="price"></p><p>One-off payment</p><a class="btn" href="account.html">Create your website</a>';
-    d.querySelector("h3").textContent = p.name;
-    d.querySelector(".price").textContent = money(p.price_pence);
-    return d;
-  }));
+  list.forEach(p => { const th = document.getElementById("th-" + p.id); if (th) th.textContent = `${p.name} ${money(p.price_pence)}`; });
 });

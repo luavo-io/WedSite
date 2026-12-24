@@ -12,6 +12,7 @@ async function show() {
     db.from("orders").select("*").order("created_at", { ascending: false })]);
   if (profile.error) return say(profile.error.message);
   const current = packs.find(p => p.id === profile.data.package);
+  [...$("steps").children].forEach((li, i) => li.className = i === (current ? 2 : 1) ? "now" : "");
   $("who").textContent = "Signed in as " + user.email;
   $("fullname").value = profile.data.full_name || "";
   $("pkg").textContent = "Your package: " + (current ? current.name + " (test)" : "none yet");
