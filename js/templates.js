@@ -20,6 +20,12 @@ function renderWedding(d, design, main, extras) {
     sec("gifts", "Gift list", text(d.gifts), "Gifts") +
     sec("info", "Good to know", d.page1 || d.page2 ? `<div class="cards">${[1, 2].filter(i => d["page" + i]).map(i => `<div><h3>${esc(d["title" + i] || "Information")}</h3>${text(d["page" + i])}</div>`).join("")}</div>` : "", "Info") +
     (d.deadline ? `<section class="by"><p>Please reply by ${niceDate(d.deadline)}.</p></section>` : "");
-  return `<div class="w w-${design}">${nav.length ? `<nav class="wnav">${nav.join("")}</nav>` : ""}
+  return `<div class="w w-${design}">${nav.length ? `<div class="navwrap"><nav class="wnav" aria-label="Sections, swipe for more">${nav.join("")}</nav><span class="swipe" aria-hidden="true">Swipe →</span></div>` : ""}
 <header${main ? ` class="has-photo" style="background-image:linear-gradient(#0005,#0008),url('${esc(main)}')"` : ""}><div><p>Together with their families</p><h1>${esc(d.p1)} <em>&amp;</em> ${esc(d.p2)}</h1><p>${niceDate(d.date)} · ${esc(d.venue)}</p></div></header>${body}</div>`;
+}
+// Show "Swipe" while the menu has more links off screen.
+if (typeof MutationObserver !== "undefined") {
+  const check = () => document.querySelectorAll(".navwrap").forEach(w => { const n = w.firstElementChild; w.classList.toggle("can", n.scrollWidth - n.clientWidth - n.scrollLeft > 4); });
+  new MutationObserver(check).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener("scroll", check, true); addEventListener("resize", check);
 }
