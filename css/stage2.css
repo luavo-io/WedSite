@@ -21,3 +21,20 @@ label.check{display:block;margin:.4rem 0}label.check input{width:auto;margin-rig
 #overview,#share{margin-top:1rem}
 .w.deluxe .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}.w.deluxe .gallery img{width:100%;aspect-ratio:1;object-fit:cover}
 .w .gallery img{display:block;margin:.5rem auto}.w.deluxe .rsvp .post{border-left:4px solid var(--gold);padding-left:.8rem;text-align:left}
+/* Polish: forms, guest list, sharing page */
+input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;accent-color:var(--green);flex:none;vertical-align:middle;margin:0 .7rem 0 0}
+label.check{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fff;padding:.8rem 1rem;margin:.5rem 0;cursor:pointer}
+label.check:has(:checked){border-color:var(--gold);background:var(--blush)}
+#wizard,#photo,#book,#add{background:#fff;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-7px;border-radius:22px;padding:1.6rem 1.3rem;margin-bottom:1.2rem}
+#wizard h2,#photo h2,#book h2{text-align:center}
+#wizard h2::before,#photo h2::before,#book h2::before{content:"❦";display:block;color:var(--gold);font-weight:400}
+#wizard .btn{margin:.5rem .5rem 0 0}#back{background:transparent;color:var(--green)}
+#count{text-align:center;font-weight:600;color:var(--green)}
+input[type=file]{border-style:dashed;border-color:var(--gold);background:var(--iv)}
+#stats{background:var(--blush);border:1px solid var(--gold);border-radius:16px;padding:1rem;text-align:center;font-weight:600}
+#list .card{overflow-wrap:anywhere;border-top:3px solid var(--gold)}#list .card p{margin:.2rem 0}
+#export{margin-bottom:1rem}
+.backrow{display:flex;gap:.6rem;max-width:960px;margin:0 auto;padding:0 1rem}.backrow .tab{margin:0;min-height:42px}
+.page{max-width:860px}.page .card{margin-bottom:1rem}.plan{display:flex;flex-direction:column}.plan ul{padding-left:1.1rem;flex:1}.plan .btn{width:100%}
+.plan.chosen{border:2px solid var(--gold);background:var(--blush)}#summary{border:1px solid var(--gold)}
+.line{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:.5rem 0}

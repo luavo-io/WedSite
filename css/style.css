@@ -27,3 +27,20 @@ nav{flex-wrap:wrap;gap:.6rem}.links{display:flex;flex-wrap:wrap;align-items:cent
 .slide-hint{text-align:center;color:var(--green);font-weight:600}
 .scroll{overflow-x:auto}.scroll table{min-width:620px}#pricing{scroll-margin-top:1rem}
 @media(min-width:700px){.slide-hint{display:none}}
+.account{position:relative}.account summary{list-style:none}.account summary::-webkit-details-marker{display:none}
+.account div{position:absolute;right:0;top:110%;z-index:10;width:220px;background:#fff;border:1px solid var(--gold);border-radius:14px;padding:.5rem}
+.account div a,.account div button{display:block;width:100%;text-align:left;background:none;border:0;padding:.7rem;font:inherit;color:var(--ink);text-decoration:none;cursor:pointer}
+/* Consistent header, edges, spacing and buttons */
+body{overflow-x:hidden}
+body nav,body footer,body section:not(.frame){padding-left:20px;padding-right:20px}
+body section.frame{margin:.5rem 20px;padding:2rem 20px}
+@media(min-width:992px){body section.frame{margin-inline:auto}}
+nav{min-height:72px}nav.bar{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem}nav.bar>:last-child{justify-self:end}nav.bar>:first-child{justify-self:start}
+nav .tab,nav .btn{min-width:0;min-height:44px;margin:0;padding:.3rem .9rem;font-size:.95rem}
+section .card,section form{margin-bottom:1rem}.grid{margin-bottom:1rem}.grid>.card{margin:0}
+@media(max-width:640px){section .btn{width:100%;margin:.35rem 0}}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:270px;max-width:80vw;background:#fff;border-right:1px solid var(--gold);padding:1.2rem;overflow:auto;z-index:20;transform:translateX(-105%);visibility:hidden;transition:.25s}
+.drawer.open{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #0006}
+.drawer a,.drawer button{display:block;width:100%;text-align:left;padding:.75rem .8rem;border:0;background:none;border-radius:10px;font:inherit;color:var(--ink);text-decoration:none;cursor:pointer}
+.drawer a[aria-current]{background:var(--green);color:#fff}.drawer button{border-top:1px solid var(--line);border-radius:0;margin-top:.5rem}
+#logout,.backrow{display:none}
