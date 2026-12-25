@@ -37,3 +37,10 @@ input[type=file]{border-style:dashed;border-color:var(--gold);background:var(--i
 .page{max-width:860px}.page .card{margin-bottom:1rem}.plan{display:flex;flex-direction:column}.plan ul{padding-left:1.1rem;flex:1}.plan .btn{width:100%}
 .plan.chosen{border:2px solid var(--gold);background:var(--blush)}#summary{border:1px solid var(--gold)}
 .line{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:.5rem 0}
+/* Wedding website: RSVP prompts and ending */
+#site .w{min-height:100vh;display:flow-root}
+#site .w .rsvp{width:calc(100% - 40px);margin:1.5rem auto;scroll-margin-top:1rem}
+.jump,.float{display:inline-block;background:#1f4d3d;color:#fff;border:2px solid #d8bd84;border-radius:99px;padding:.8rem 1.4rem;font:600 1rem "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;text-align:center}
+.float{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));white-space:nowrap;z-index:10;box-shadow:0 4px 16px #0005}
+.jumpnote{font:400 .95rem "Plus Jakarta Sans",system-ui,sans-serif}
+.made{margin:0;padding:2rem 20px 3rem;text-align:center;border-top:1px solid #b8965a88;font-size:.9rem}

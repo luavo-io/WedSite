@@ -48,3 +48,9 @@ section .card,section form{margin-bottom:1rem}.grid{margin-bottom:1rem}.grid>.ca
 body .foot footer,.foot .cols{max-width:960px;margin:auto;padding:1.6rem 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.2rem}
 .foot h3{color:#d8bd84;font-size:1rem}.foot a{display:block;text-decoration:none;padding:.25rem 0}.foot p{margin:0;font-size:.95rem}
 .foot .base{text-align:center;border-top:1px solid #fff2;padding:.8rem 20px;font-size:.85rem}
+/* Homepage dividers: equal space above and below */
+body.home section:not(.frame){padding-top:0;padding-bottom:0}
+body.home section:not(.frame) .orn{margin:2.75rem 0;line-height:1}
+body.home section:not(.frame)>:last-child,body.home section [data-p]>*{margin-bottom:0}
+body.home .frame+section .orn{margin-top:2.75rem}
+.drawer a.back{margin-top:1rem;border:1.5px solid var(--green);border-radius:99px;text-align:center;font-weight:600}
