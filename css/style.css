@@ -61,3 +61,8 @@ body.home section h2.c{margin-bottom:1.75rem}
 .site.navy{background:linear-gradient(#0b1226,#1a2747);color:#f3e6c4;font-family:"Cormorant Garamond",serif;border-radius:2px;outline:1px solid #c9a765;outline-offset:-9px}
 .site h2{font-weight:500}.site.classic h2{font-family:"Cormorant Garamond",serif;font-size:2.2rem}.site.modern h2{font-family:Jost,sans-serif;font-size:2rem}
 .site.editorial h2{font-family:"Playfair Display",serif;font-style:italic;font-size:2rem}.site.garden h2{font-family:"Great Vibes",cursive;font-size:2.8rem}.site.navy h2{font-family:Cinzel,serif}
+.site.rose{background:linear-gradient(160deg,#e8c3cd,#f7eef0);color:#4d2a38;font-family:"Cormorant Garamond",serif;border-color:#a65d76;border-radius:24px}.site.rose h2{font-family:"Great Vibes",cursive;font-size:2.8rem}
+.site.coastal{background:linear-gradient(#cfe6ee,#f3f8fa 70%,#eadfc8);color:#16394a;font-family:Jost,sans-serif;border-color:#3d7f99;border-radius:12px}.site.coastal h2{font-family:"Playfair Display",serif}
+.site.pink{background:radial-gradient(circle at 50% 0,#fff,#ffd6e5 60%,#ffc2d8);color:#6b2b46;font-family:"Cormorant Garamond",serif;border:4px double #d9598c}.site.pink h2{font-family:"Dancing Script",cursive;font-size:2.6rem}
+.row.swiper{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scroll-snap-type:x proximity;padding:4px;margin-bottom:.3rem;-webkit-overflow-scrolling:touch}.swiper .tab{flex:none;scroll-snap-align:start}
+.swipehint{text-align:center;color:var(--green);font-size:.9rem;font-weight:600;margin:0}@media(min-width:900px){.swipehint{display:none}}

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Great+Vibes&family=Jost:wght@300;500&family=Playfair+Display:ital,wght@0,500;1,500&family=Lora&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Great+Vibes&family=Dancing+Script:wght@600&family=Jost:wght@300;500&family=Playfair+Display:ital,wght@0,500;1,500&family=Lora&display=swap');
 textarea{width:100%;padding:.7rem;margin:.3rem 0 .8rem;font:inherit;border:1px solid var(--line);border-radius:10px}
 progress{width:100%;accent-color:var(--green)}fieldset{border:0;padding:0;margin:0}
 label.check{display:block;margin:.4rem 0}label.check input{width:auto;margin-right:.5rem}
@@ -56,3 +56,15 @@ input[type=file]{border-style:dashed;border-color:var(--gold);background:var(--i
 #site .w .btn{background:var(--btn);border-color:var(--btn);color:var(--bf)}
 .w-modern header{place-content:end start;text-align:left}.w-modern h1,.w-modern h2,.w-modern .wnav{text-transform:uppercase;letter-spacing:.08em}.w-modern .arch{border-radius:0}
 .w-garden h1{font-size:clamp(3.2rem,15vw,6rem)}.w-garden h2{font-size:3rem}.w-navy header>div{border:1px solid var(--acc);outline:1px solid var(--acc);outline-offset:-8px;padding:2.5rem 1rem}
+/* Deluxe: larger feature gallery and styled guestbook */
+.w.deluxe .gallery img:first-child{grid-column:span 2;grid-row:span 2;height:100%}
+.w.deluxe .rsvp .post{border-left:4px solid var(--acc);padding-left:.8rem;font-style:italic}
+.w-rose{--bg:#f7eef0;--fg:#4d2a38;--card:#fff;--acc:#a65d76;--btn:#7b3650;--bf:#fff;--head:"Great Vibes",cursive;--body:"Cormorant Garamond",serif;--hero:linear-gradient(160deg,#e8c3cd,#f7eef0);--r:24px;--orn:"♥";font-size:20px}
+.w-coastal{--bg:#f3f8fa;--fg:#16394a;--card:#fff;--acc:#3d7f99;--btn:#16536b;--bf:#fff;--head:"Playfair Display",serif;--body:Jost,sans-serif;--hero:linear-gradient(#cfe6ee,#f3f8fa 75%,#eadfc8);--r:12px;--orn:"≈"}
+.w-rose h1{font-size:clamp(3.2rem,15vw,6rem)}
+.navwrap{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--acc)}.navwrap .wnav{position:static;border:0;justify-content:safe center;scrollbar-width:none}
+.swipe{display:none;position:absolute;right:0;top:0;bottom:0;align-items:center;padding:0 12px 0 34px;font:600 .85rem Jost,sans-serif;color:var(--acc);background:linear-gradient(90deg,transparent,var(--bg) 30%);pointer-events:none}.navwrap.can .swipe{display:flex}
+#site .w .rsvp{scroll-margin-top:70px}.w section{scroll-margin-top:60px}
+.w .rsvp .btn{margin-bottom:1rem}.w .rsvp .post{margin:1rem 0}
+.w-pink{--bg:#fff0f5;--fg:#6b2b46;--card:#fff;--acc:#d9598c;--btn:#c23c73;--bf:#fff;--head:"Dancing Script",cursive;--body:"Cormorant Garamond",serif;--hero:radial-gradient(circle at 50% 0,#fff 0,#ffd6e5 45%,#ffc2d8);--r:30px;--orn:"♡ ❀ ♡";font-size:20px}
+.w-pink h1{font-size:clamp(3.2rem,15vw,6rem)}.w-pink h2{font-size:2.8rem}.w-pink header>div{background:#ffffffb8;border:4px double #d9598c;border-radius:999px 999px 30px 30px;padding:4rem 1.2rem 2rem}.w-pink header.has-photo>div{color:#6b2b46}.w-pink header.has-photo h1 em{color:#c23c73}
