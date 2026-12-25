@@ -2,6 +2,7 @@ const guestUrl = async p => (await db.storage.from("guest-photos").createSignedU
 function make(tag, text, cls) { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
 async function showPosts(slug) {
   const box = make("div", "", "card rsvp");
+  box.id = "guestbook";
   const link = make("a", "Share a photo or message", "btn"); link.href = "/share.html?w=" + encodeURIComponent(slug);
   box.append(make("h2", "Guestbook and photos"), link);
   const { data } = await db.rpc("get_posts", { wanted: slug });

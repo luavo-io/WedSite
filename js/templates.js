@@ -1,19 +1,25 @@
 const esc = v => String(v || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const niceDate = v => v ? new Date(v + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
 function renderWedding(d, design, main, extras) {
-  const sec = (title, body) => body ? `<section><h2>${title}</h2><div>${body}</div></section>` : "";
-  const line = (label, v) => v ? `<p><strong>${label}</strong> ${esc(v)}</p>` : "";
-  const days = Math.ceil((new Date(d.date + "T00:00") - new Date()) / 864e5);
+  const nav = [], text = v => v ? `<p class="pre">${esc(v)}</p>` : "";
+  const sec = (id, title, body, menu) => { if (!body) return ""; if (menu) nav.push(`<a href="#${id}">${menu}</a>`); return `<section id="${id}"><h2>${title}</h2>${body}</section>`; };
+  const lines = v => String(v || "").split("\n").map(x => x.trim()).filter(Boolean);
+  const item = (time, what) => `<li>${time ? `<b>${esc(time)}</b>` : ""}${esc(what)}</li>`;
+  const times = [d.ceremony && item(d.ceremony, "Ceremony"), d.reception && item(d.reception, "Reception"),
+    ...lines(d.schedule).map(l => { const m = l.match(/^(\d[\d:.]*\s?(?:am|pm)?)\s*[-–:]?\s*(.*)$/i); return m ? item(m[1], m[2]) : item("", l); })].filter(Boolean).join("");
   const where = [d.venue, d.address].filter(Boolean).join(", ");
-  return `<div class="w w-${design}"><header>${main ? `<img src="${esc(main)}" alt="The couple">` : ""}
-<div><p>The wedding of</p><h1>${esc(d.p1)} <em>&amp;</em> ${esc(d.p2)}</h1><p>${niceDate(d.date)} · ${esc(d.venue)}</p>
-${days > 0 ? `<p class="count">${days} day${days > 1 ? "s" : ""} to go</p>` : ""}</div></header>` +
-    sec("Welcome", d.welcome ? `<p class="pre">${esc(d.welcome)}</p>` : "") +
-    sec("Our story", (d.story ? `<p class="pre">${esc(d.story)}</p>` : "") + (d.storyPhoto ? `<img src="${esc(d.storyUrl)}" alt="Our story">` : "")) +
-    sec("The day", line("Ceremony", d.ceremony) + line("Reception", d.reception) + (d.schedule ? `<p class="pre">${esc(d.schedule)}</p>` : "") + line("Dress code", d.dress)) +
-    sec("Venue", `<p>${esc(where)}</p><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}">Get directions</a></p>`) +
-    sec("RSVP", d.deadline ? `<p>Please reply by ${niceDate(d.deadline)}.</p>` : "") +
-    sec("Gift list", d.gifts ? `<p class="pre">${esc(d.gifts)}</p>` : "") +
-    [1, 2].map(i => sec(esc(d["title" + i] || "More information"), d["page" + i] ? `<p class="pre">${esc(d["page" + i])}</p>` : "")).join("") +
-    sec("Photos", extras.length ? `<div class="gallery">${extras.map(u => `<img src="${esc(u)}" alt="Wedding photo">`).join("")}</div>` : "") + "</div>";
+  const left = new Date(d.date + "T00:00") - new Date();
+  const count = left > 0 ? `<div class="count">${[["days", 864e5, 1e9], ["hours", 36e5, 24], ["minutes", 6e4, 60]].map(([n, u, m]) => `<div><b>${Math.floor(left / u) % m}</b>${n}</div>`).join("")}</div>` : "";
+  const intro = text(d.welcome) + count;
+  const body = (intro ? `<section class="intro">${intro}</section>` : "") +
+    sec("story", "Our story", d.story || d.storyPhoto ? `<div class="cols">${d.storyPhoto && d.storyUrl ? `<img class="arch" src="${esc(d.storyUrl)}" alt="Our story">` : ""}<div>${text(d.story)}</div></div>` : "", "Our story") +
+    sec("day", "The day", (times ? `<ul class="time">${times}</ul>` : "") + (d.dress ? `<p>Dress code: ${esc(d.dress)}</p>` : "") +
+      `<p>${esc(where)}<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}">Get directions</a></p>`, "The day") +
+    sec("menu", "The menu", lines(d.meals).length ? `<div class="cards">${lines(d.meals).map(x => `<div><h3>${esc(x)}</h3></div>`).join("")}</div>` : "", "Menu") +
+    sec("photos", "Photos", extras.length ? `<div class="gallery">${extras.map(u => `<img src="${esc(u)}" alt="Wedding photo">`).join("")}</div>` : "", "Photos") +
+    sec("gifts", "Gift list", text(d.gifts), "Gifts") +
+    sec("info", "Good to know", d.page1 || d.page2 ? `<div class="cards">${[1, 2].filter(i => d["page" + i]).map(i => `<div><h3>${esc(d["title" + i] || "Information")}</h3>${text(d["page" + i])}</div>`).join("")}</div>` : "", "Info") +
+    (d.deadline ? `<section class="by"><p>Please reply by ${niceDate(d.deadline)}.</p></section>` : "");
+  return `<div class="w w-${design}">${nav.length ? `<nav class="wnav">${nav.join("")}</nav>` : ""}
+<header${main ? ` class="has-photo" style="background-image:linear-gradient(#0005,#0008),url('${esc(main)}')"` : ""}><div><p>Together with their families</p><h1>${esc(d.p1)} <em>&amp;</em> ${esc(d.p2)}</h1><p>${niceDate(d.date)} · ${esc(d.venue)}</p></div></header>${body}</div>`;
 }

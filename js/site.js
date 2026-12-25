@@ -29,5 +29,7 @@
   const page = document.querySelector("#site .w"), made = document.createElement("p");
   made.className = "made"; made.textContent = "Made with WedSite";
   page.append(made);
+  const links = document.querySelector("#site .wnav");
+  if (links) for (const [id, label] of [["guestbook", "Guestbook"], ["rsvp", "RSVP"]]) if (document.getElementById(id)) links.insertAdjacentHTML("beforeend", `<a href="#${id}">${label}</a>`);
   document.body.style.background = getComputedStyle(page).backgroundColor;
 })();
