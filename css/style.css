@@ -44,3 +44,7 @@ section .card,section form{margin-bottom:1rem}.grid{margin-bottom:1rem}.grid>.ca
 .drawer a,.drawer button{display:block;width:100%;text-align:left;padding:.75rem .8rem;border:0;background:none;border-radius:10px;font:inherit;color:var(--ink);text-decoration:none;cursor:pointer}
 .drawer a[aria-current]{background:var(--green);color:#fff}.drawer button{border-top:1px solid var(--line);border-radius:0;margin-top:.5rem}
 #logout,.backrow{display:none}
+.foot{background:#17251f;color:#eee7d8;margin-top:2rem;border-top:4px solid var(--gold)}
+body .foot footer,.foot .cols{max-width:960px;margin:auto;padding:1.6rem 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.2rem}
+.foot h3{color:#d8bd84;font-size:1rem}.foot a{display:block;text-decoration:none;padding:.25rem 0}.foot p{margin:0;font-size:.95rem}
+.foot .base{text-align:center;border-top:1px solid #fff2;padding:.8rem 20px;font-size:.85rem}
