@@ -36,11 +36,11 @@
     items = [["Overview", "dashboard.html"], ["Website and QR code", "dashboard.html#website"], ["Edit details", "create-wedding.html"], ["Guests", "guests.html"],
       ...(plus ? [["Meals", "manage.html#meals"], ["Photos and guestbook", "manage.html#photos"], ["Gifts and extras", "extras.html"]] : []),
       ...(pack === "deluxe" ? [["Seating plan", "manage.html#seating"]] : []),
-      ["Emails", "notifications.html"], ["My account", "account.html"], ["Help", "support.html"]];
+      ["Emails", "notifications.html"]];
   }
   const drawer = document.createElement("aside"), button = document.createElement("button"), out = document.createElement("button");
   drawer.className = "drawer";
-  drawer.append(...items.map(([n, h]) => link(n, h, "")), out);
+  drawer.append(...items.map(([n, h]) => link(n, h, "")), dash ? link("← Back to my account", "account.html", "back") : out);
   out.type = button.type = "button"; out.textContent = "Log out";
   out.onclick = async () => { await db.auth.signOut(); location.href = "index.html"; };
   button.className = "tab"; button.textContent = "☰ Menu";

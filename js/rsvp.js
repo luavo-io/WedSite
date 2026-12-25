@@ -5,7 +5,8 @@ function rsvpForm(slug, d, full) {
   const pick = (label, name) => meals.length ? `<label>${label}<select name="${name}"><option value="">Choose…</option>${meals.map(x => `<option>${esc(x)}</option>`).join("")}</select></label>` : "";
   const f = document.createElement("form");
   f.className = "card rsvp";
-  f.innerHTML = "<h2>RSVP</h2>" + field("Your name", "name", 'required maxlength="100"') + field("Email", "email", 'type="email" required') +
+  f.id = "rsvp";
+  f.innerHTML = `<h2>${meals.length ? "RSVP and meal choices" : "RSVP"}</h2>` + field("Your name", "name", 'required maxlength="100"') + field("Email", "email", 'type="email" required') +
     '<label>Can you make it?<select name="status" required><option value="">Choose…</option><option value="attending">Yes, I’ll be there</option><option value="declining">Sorry, I can’t</option></select></label>' +
     (d.plusOnes ? field("Plus-one’s name (if bringing one)", "plus_one") : "") + (d.children ? field("Children coming (names)", "children") : "") +
     pick("Your meal", "meal") + (d.plusOnes ? pick("Plus-one’s meal", "plus_meal") : "") +
