@@ -1,34 +1,47 @@
 (async () => {
-  if (!db) return;
-  const { data: s } = await db.auth.getSession();
-  const page = location.pathname.split("/").pop().replace(".html", "");
+  const page = location.pathname.split("/").pop().replace(".html", "") || "index";
+  const dash = ["dashboard", "create-wedding", "wedding", "guests", "manage", "extras", "notifications"].includes(page);
   const current = () => location.hash.slice(1) || (page === "manage" ? "meals" : "overview");
+  const mark = () => document.querySelectorAll(".drawer a").forEach(a => {
+    const [p, h] = a.getAttribute("href").split("#");
+    const here = p === page + ".html" && (!h && page !== "dashboard" || (h || "overview") === current());
+    here ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  });
   const sections = () => {
+    if (!dash) return;
     document.querySelectorAll("[data-sec]").forEach(e => e.classList.toggle("on", e.dataset.sec.split(" ").includes(current())));
     document.body.className = "sec-" + current();
-    document.querySelectorAll(".drawer a").forEach(a => {
-      const [p, h] = a.getAttribute("href").split("#");
-      const here = p === page + ".html" && (!h && page !== "dashboard" || (h || "overview") === current());
-      here ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
-    });
+    mark();
   };
   sections(); addEventListener("hashchange", sections);
-  if (!s.session) return;
-  const { data: p } = await db.from("profiles").select("package").single();
-  const pack = p?.package;
-  const items = [["Overview", "dashboard.html"], ["Website", "dashboard.html#website"], ["Edit details", "create-wedding.html"], ["Guests", "guests.html"],
-    ...(pack === "premium" || pack === "deluxe" ? [["Meals", "manage.html#meals"], ["Photos", "manage.html#photos"], ["Guestbook", "manage.html#guestbook"]] : []),
-    ...(pack === "deluxe" ? [["Seating plan", "manage.html#seating"]] : []), ...(pack === "premium" || pack === "deluxe" ? [["Gifts and extras", "extras.html"]] : []), ["Emails", "notifications.html"], ["Help", "support.html"], ["Account", "account.html"],
-    ...(pack !== "deluxe" ? [["★ Upgrade", "checkout.html"]] : [])];
-  const drawer = document.createElement("aside"), button = document.createElement("button");
+  const nav = document.querySelector("nav"), logo = nav.querySelector(".logo");
+  const link = (text, href, cls) => { const a = document.createElement("a"); a.textContent = text; a.href = href; a.className = cls; return a; };
+  const session = db ? (await db.auth.getSession()).data.session : null;
+  if (!session) {
+    if (page !== "index") nav.replaceChildren(logo, link("Home", "index.html", "tab"));
+    db?.auth.onAuthStateChange(event => { if (event === "SIGNED_IN") setTimeout(() => location.reload()); });
+    return;
+  }
+  let items = [["Dashboard", "dashboard.html"], ["My account", "account.html"], ["Package and billing", "checkout.html"], ["Help", "support.html"]];
+  if (dash) {
+    const { data } = await db.from("profiles").select("package").single();
+    const pack = data?.package, plus = pack === "premium" || pack === "deluxe";
+    items = [["Overview", "dashboard.html"], ["Website and QR code", "dashboard.html#website"], ["Edit details", "create-wedding.html"], ["Guests", "guests.html"],
+      ...(plus ? [["Meals", "manage.html#meals"], ["Photos", "manage.html#photos"], ["Guestbook", "manage.html#guestbook"], ["Gifts and extras", "extras.html"]] : []),
+      ...(pack === "deluxe" ? [["Seating plan", "manage.html#seating"]] : []),
+      ["Emails", "notifications.html"], ["My account", "account.html"], ["Package and billing", "checkout.html"], ["Help", "support.html"]];
+  }
+  const drawer = document.createElement("aside"), button = document.createElement("button"), out = document.createElement("button");
   drawer.className = "drawer";
-  drawer.innerHTML = items.map(([n, h]) => `<a href="${h}">${n}</a>`).join("");
-  button.type = "button"; button.className = "tab burger"; button.textContent = "☰ Menu";
+  drawer.append(...items.map(([n, h]) => link(n, h, "")), out);
+  out.type = button.type = "button"; out.textContent = "Log out";
+  out.onclick = async () => { await db.auth.signOut(); location.href = "index.html"; };
+  button.className = "tab"; button.textContent = "☰ Menu";
   const set = open => { drawer.classList.toggle("open", open); button.setAttribute("aria-expanded", open); };
   button.onclick = e => { e.stopPropagation(); set(!drawer.classList.contains("open")); };
   document.addEventListener("click", e => { if (!drawer.contains(e.target) || e.target.closest("a")) set(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
-  const nav = document.querySelector("nav");
-  nav.replaceChildren(button, nav.querySelector(".logo"));
-  document.body.append(drawer); set(false); sections();
+  nav.className = "bar";
+  nav.replaceChildren(button, logo, page === "index" ? document.createElement("span") : link("Home", "index.html", "tab"));
+  document.body.append(drawer); set(false); mark();
 })();
