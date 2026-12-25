@@ -19,3 +19,5 @@ label.check{display:block;margin:.4rem 0}label.check input{width:auto;margin-rig
 .sec-photos #posts [data-kind=message],.sec-guestbook #posts [data-kind=photo]{display:none}
 .donut{width:130px;height:130px;border-radius:50%;margin:.5rem auto;background:#eee}.donut:after{content:"";display:block;width:74px;height:74px;border-radius:50%;background:#fff;position:relative;top:28px;margin:auto}
 #overview,#share{margin-top:1rem}
+.w.deluxe .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}.w.deluxe .gallery img{width:100%;aspect-ratio:1;object-fit:cover}
+.w .gallery img{display:block;margin:.5rem auto}.w.deluxe .rsvp .post{border-left:4px solid var(--gold);padding-left:.8rem;text-align:left}
