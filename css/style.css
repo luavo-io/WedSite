@@ -14,8 +14,6 @@ nav{display:flex;justify-content:space-between;align-items:center}.logo{font-wei
 .price{font-size:2.4rem;font-weight:800;color:var(--green);margin:.2rem 0}
 table{width:100%;border-collapse:collapse;background:#fff}td,th{border-bottom:1px solid var(--line);padding:.6rem;text-align:center}td:first-child{text-align:left}
 .site{max-width:320px;margin:1rem auto;border-radius:160px 160px 16px 16px;padding:3rem 1rem 1.5rem;text-align:center;border:1px solid var(--gold);font-family:"Libre Baskerville",Georgia,serif}
-.site.classic{background:#fbf1ec;color:#5c3a34}.site.modern{background:#fff;color:#111;border-radius:16px;font-family:inherit}.site.editorial{background:var(--ink);color:#f6efe4}
-.site.garden{background:#eef2e8;color:#2f4a35;border:6px double #8aa37e}.site.navy{background:#16233f;color:#f3e6c4;border-radius:16px;outline:1px solid var(--gold);outline-offset:-9px}
 input,select{width:100%;min-height:46px;padding:.6rem .8rem;margin:.3rem 0 .8rem;font:inherit;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .narrow{max-width:520px}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;align-items:start}
 #steps li{margin:.5rem 0}#steps li.now{font-weight:800;color:var(--green)}
@@ -54,3 +52,12 @@ body.home section:not(.frame) .orn{margin:2.75rem 0;line-height:1}
 body.home section:not(.frame)>:last-child,body.home section [data-p]>*{margin-bottom:0}
 body.home .frame+section .orn{margin-top:2.75rem}
 .drawer a.back{margin-top:1rem;border:1.5px solid var(--green);border-radius:99px;text-align:center;font-weight:600}
+body.home section h2.c{margin-bottom:1.75rem}
+/* Homepage style previews, matching the wedding templates */
+.site.classic{background:linear-gradient(135deg,#f3d9d0,#e9c4b6);color:#4a352f;font-family:Lora,serif;border-radius:160px 160px 18px 18px}
+.site.modern{background:#f1f0ec;color:#111;font-family:Jost,sans-serif;border-radius:0;text-align:left;text-transform:uppercase;letter-spacing:.06em}
+.site.editorial{background:linear-gradient(160deg,#2f4a3e,#0f1a15);color:#f6efe4;font-family:Lora,serif;border-color:#d8bd84;border-radius:4px}
+.site.garden{background:radial-gradient(circle at 20% 0,#cfdcc0,#eef2e8 70%);color:#2f4a35;font-family:Lora,serif;border-color:#7d9a6d;border-radius:40px}
+.site.navy{background:linear-gradient(#0b1226,#1a2747);color:#f3e6c4;font-family:"Cormorant Garamond",serif;border-radius:2px;outline:1px solid #c9a765;outline-offset:-9px}
+.site h2{font-weight:500}.site.classic h2{font-family:"Cormorant Garamond",serif;font-size:2.2rem}.site.modern h2{font-family:Jost,sans-serif;font-size:2rem}
+.site.editorial h2{font-family:"Playfair Display",serif;font-style:italic;font-size:2rem}.site.garden h2{font-family:"Great Vibes",cursive;font-size:2.8rem}.site.navy h2{font-family:Cinzel,serif}
