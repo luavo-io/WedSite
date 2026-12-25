@@ -9,7 +9,7 @@ function rsvpForm(slug, d, full) {
     '<label>Can you make it?<select name="status" required><option value="">Choose…</option><option value="attending">Yes, I’ll be there</option><option value="declining">Sorry, I can’t</option></select></label>' +
     (d.plusOnes ? field("Plus-one’s name (if bringing one)", "plus_one") : "") + (d.children ? field("Children coming (names)", "children") : "") +
     pick("Your meal", "meal") + (d.plusOnes ? pick("Plus-one’s meal", "plus_meal") : "") +
-    (full && d.dietary ? field("Dietary needs or allergies for your party (shared with the couple)", "dietary", 'maxlength="500"') : "") +
+    (full && d.dietary ? field("Dietary needs or allergies for your party (optional: by entering these you consent to us storing them and sharing them with the couple)", "dietary", 'maxlength="500"') : "") +
     '<label>Message (optional)<textarea name="message" maxlength="1000"></textarea></label><p>Your details go to the couple. <a href="/legal.html#privacy">Privacy</a></p><button class="btn">Send reply</button><p role="status"></p>';
   f.onsubmit = async e => {
     e.preventDefault();

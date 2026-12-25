@@ -7,7 +7,7 @@
   if (!w) return note("This wedding website isn’t available.");
   const d = w.data;
   const [main, storyUrl, ...extras] = await Promise.all([d.main, d.storyPhoto, ...(d.extras || [])].map(photoUrl));
-  document.title = `${d.p1} & ${d.p2}’s WedSite`;
+  document.title = `${d.p1} & ${d.p2}`;
   document.getElementById("site").innerHTML = renderWedding({ ...d, storyUrl }, w.design, main, extras);
   if (w.deluxe) document.querySelector("#site .w").classList.add("deluxe");
   rsvpForm(slug, d, w.full);

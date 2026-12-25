@@ -14,6 +14,13 @@
     mark();
   };
   sections(); addEventListener("hashchange", sections);
+  if (!dash) {
+    document.querySelectorAll("footer, .foot").forEach(e => e.remove());
+    const f = document.createElement("div");
+    f.className = "foot";
+    f.innerHTML = '<div class="cols"><div><h3>WedSite</h3><p>Beautiful wedding websites for one simple payment.</p></div><div><h3>Explore</h3><a href="index.html">Home</a><a href="index.html#pricing">Packages</a><a href="account.html">My account</a></div><div><h3>Help</h3><a href="support.html">Contact us</a><a href="legal.html#privacy">Privacy policy</a><a href="legal.html#terms">Terms and conditions</a></div></div><p class="base">© ' + new Date().getFullYear() + ' WedSite</p>';
+    document.body.append(f);
+  }
   const nav = document.querySelector("nav"), logo = nav.querySelector(".logo");
   const link = (text, href, cls) => { const a = document.createElement("a"); a.textContent = text; a.href = href; a.className = cls; return a; };
   const session = db ? (await db.auth.getSession()).data.session : null;
@@ -27,9 +34,9 @@
     const { data } = await db.from("profiles").select("package").single();
     const pack = data?.package, plus = pack === "premium" || pack === "deluxe";
     items = [["Overview", "dashboard.html"], ["Website and QR code", "dashboard.html#website"], ["Edit details", "create-wedding.html"], ["Guests", "guests.html"],
-      ...(plus ? [["Meals", "manage.html#meals"], ["Photos", "manage.html#photos"], ["Guestbook", "manage.html#guestbook"], ["Gifts and extras", "extras.html"]] : []),
+      ...(plus ? [["Meals", "manage.html#meals"], ["Photos and guestbook", "manage.html#photos"], ["Gifts and extras", "extras.html"]] : []),
       ...(pack === "deluxe" ? [["Seating plan", "manage.html#seating"]] : []),
-      ["Emails", "notifications.html"], ["My account", "account.html"], ["Package and billing", "checkout.html"], ["Help", "support.html"]];
+      ["Emails", "notifications.html"], ["My account", "account.html"], ["Help", "support.html"]];
   }
   const drawer = document.createElement("aside"), button = document.createElement("button"), out = document.createElement("button");
   drawer.className = "drawer";
