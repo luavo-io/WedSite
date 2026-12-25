@@ -18,7 +18,7 @@
   const pack = p?.package;
   const items = [["Overview", "dashboard.html"], ["Website", "dashboard.html#website"], ["Edit details", "create-wedding.html"], ["Guests", "guests.html"],
     ...(pack === "premium" || pack === "deluxe" ? [["Meals", "manage.html#meals"], ["Photos", "manage.html#photos"], ["Guestbook", "manage.html#guestbook"]] : []),
-    ...(pack === "deluxe" ? [["Seating plan", "manage.html#seating"]] : []), ["Account", "account.html"],
+    ...(pack === "deluxe" ? [["Seating plan", "manage.html#seating"]] : []), ...(pack === "premium" || pack === "deluxe" ? [["Gifts and extras", "extras.html"]] : []), ["Emails", "notifications.html"], ["Help", "support.html"], ["Account", "account.html"],
     ...(pack !== "deluxe" ? [["★ Upgrade", "account.html"]] : [])];
   const drawer = document.createElement("aside"), button = document.createElement("button");
   drawer.className = "drawer";

@@ -1,5 +1,7 @@
 loadMine().then(async m => {
-  const d = m.pack === "essential" ? { ...m.data, extras: [] } : m.data;
+  const d = { ...m.data };
+  if (m.pack === "essential") { d.extras = []; delete d.gifts; }
+  if (m.pack !== "deluxe") { delete d.welcome; delete d.page1; delete d.page2; }
   if (!ready(d)) { location.href = "create-wedding.html"; return; }
   const [main, storyUrl, ...extras] = await Promise.all([d.main, d.storyPhoto, ...(d.extras || [])].map(photoUrl));
   const draw = design => $("site").innerHTML = renderWedding({ ...d, storyUrl }, design, main, extras);
