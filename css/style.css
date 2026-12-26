@@ -70,3 +70,4 @@ body.home section h2.c{margin-bottom:1.75rem}
 @keyframes appear{from{visibility:hidden}to{visibility:visible}}
 nav:not(.wnav):not(.ready)>:not(.logo){animation:appear 3s step-end}
 #msg{animation:appear .8s step-end}
+@media(max-width:480px){.logo{font-size:1.15rem}nav .links{gap:.4rem}}
