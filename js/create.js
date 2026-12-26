@@ -72,5 +72,27 @@ loadMine().then(mine => {
     location.href = "wedding.html";
   };
   $("back").onclick = () => go(step - 1);
-  form.hidden = false; status(""); go(0); thumbs();
+  scheduleEditor(); form.hidden = false; status(""); go(0); thumbs();
 }).catch(e => status(e.message));
+
+// Schedule builder: saved as one "HH:MM description" line per item.
+function scheduleEditor() {
+  const store = form.elements.schedule, list = $("schedule");
+  const update = () => {
+    store.value = [...list.children].map(r => { const [t, w] = r.querySelectorAll("input"); return `${t.value} ${w.value}`.trim(); }).filter(Boolean).join("\n");
+    store.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  const add = (time, what) => {
+    const row = document.createElement("div");
+    row.className = "item";
+    row.innerHTML = '<label>Time<input type="time"></label><label>What’s happening<input maxlength="100" placeholder="e.g. Drinks reception"></label><button type="button" class="tab">Remove</button>';
+    const [t, w] = row.querySelectorAll("input");
+    t.value = time; w.value = what;
+    t.oninput = w.oninput = t.onchange = update;
+    row.querySelector("button").onclick = () => { row.remove(); update(); };
+    list.append(row);
+  };
+  list.replaceChildren();
+  store.value.split("\n").map(x => x.trim()).filter(Boolean).forEach(line => add(...splitTime(line)));
+  $("additem").onclick = () => add("", "");
+}

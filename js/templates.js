@@ -1,12 +1,21 @@
 const esc = v => String(v || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const niceDate = v => v ? new Date(v + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+// "1:00pm Drinks" or "13:00 Drinks" -> ["13:00", "Drinks"]
+function splitTime(line) {
+  const m = String(line).match(/^(\d{1,2})(?:[:.](\d\d))?\s*(am|pm)?(?=\s|$)\s*[-–:]?\s*(.*)$/i);
+  if (!m || (!m[2] && !m[3]) || +m[1] > 23) return ["", String(line)];
+  let h = +m[1];
+  if (m[3]) h = h % 12 + (m[3].toLowerCase() === "pm" ? 12 : 0);
+  return [`${String(h).padStart(2, "0")}:${m[2] || "00"}`, m[4]];
+}
+const niceTime = t => { if (!t) return ""; const [h, m] = t.split(":"); return `${h % 12 || 12}:${m}${h < 12 ? "am" : "pm"}`; };
 function renderWedding(d, design, main, extras) {
   const nav = [], text = v => v ? `<p class="pre">${esc(v)}</p>` : "";
   const sec = (id, title, body, menu) => { if (!body) return ""; if (menu) nav.push(`<a href="#${id}">${menu}</a>`); return `<section id="${id}"><h2>${title}</h2>${body}</section>`; };
   const lines = v => String(v || "").split("\n").map(x => x.trim()).filter(Boolean);
   const item = (time, what) => `<li>${time ? `<b>${esc(time)}</b>` : ""}${esc(what)}</li>`;
-  const times = [d.ceremony && item(d.ceremony, "Ceremony"), d.reception && item(d.reception, "Reception"),
-    ...lines(d.schedule).map(l => { const m = l.match(/^(\d[\d:.]*\s?(?:am|pm)?)\s*[-–:]?\s*(.*)$/i); return m ? item(m[1], m[2]) : item("", l); })].filter(Boolean).join("");
+  const times = [d.ceremony && [d.ceremony, "Ceremony"], d.reception && [d.reception, "Reception"], ...lines(d.schedule).map(splitTime)]
+    .filter(Boolean).sort((x, y) => (x[0] || "99").localeCompare(y[0] || "99")).map(([t, what]) => item(niceTime(t), what)).join("");
   const where = [d.venue, d.address].filter(Boolean).join(", ");
   const left = new Date(d.date + "T00:00") - new Date();
   const count = left > 0 ? `<div class="count">${[["days", 864e5, 1e9], ["hours", 36e5, 24], ["minutes", 6e4, 60]].map(([n, u, m]) => `<div><b>${Math.floor(left / u) % m}</b>${n}</div>`).join("")}</div>` : "";
