@@ -18,7 +18,7 @@
     document.querySelectorAll("footer, .foot").forEach(e => e.remove());
     const f = document.createElement("div");
     f.className = "foot";
-    f.innerHTML = '<div class="cols"><div><h3>WedSite</h3><p>Beautiful wedding websites for one simple payment.</p></div><div><h3>Explore</h3><a href="index.html">Home</a><a href="index.html#pricing">Packages</a><a href="account.html">My account</a></div><div><h3>Help</h3><a href="support.html">Contact us</a><a href="legal.html#privacy">Privacy policy</a><a href="legal.html#terms">Terms and conditions</a></div></div><p class="base">© ' + new Date().getFullYear() + ' WedSite</p>';
+    f.innerHTML = '<div class="cols"><div><h3>WedWebsites</h3><p>Your love story, online.</p></div><div><h3>Explore</h3><a href="index.html">Home</a><a href="index.html#pricing">Packages</a><a href="account.html">My account</a></div><div><h3>Help</h3><a href="support.html">Contact us</a><a href="legal.html#privacy">Privacy policy</a><a href="legal.html#terms">Terms and conditions</a></div></div><p class="base">© ' + new Date().getFullYear() + ' WedWebsites</p>';
     document.body.append(f);
   }
   const nav = document.querySelector("nav"), logo = nav.querySelector(".logo");
