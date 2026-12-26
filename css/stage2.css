@@ -82,3 +82,6 @@ body .navwrap nav.wnav{display:flex;flex-wrap:nowrap;justify-content:flex-start;
 fieldset{min-width:0}input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;text-align:left}
 input::-webkit-date-and-time-value{text-align:left}
 .item{border:1px solid var(--line);border-radius:14px;padding:.9rem;margin:.6rem 0}.item .tab{margin:0}
+/* Dress code sits below the schedule in its own box */
+#additem{display:flex;width:100%;margin:.6rem 0 1rem}
+label:has(>input[name=dress]){display:block;clear:both;border:1px solid var(--line);border-radius:14px;padding:.9rem;margin:1rem 0}
