@@ -68,3 +68,13 @@ input[type=file]{border-style:dashed;border-color:var(--gold);background:var(--i
 .w .rsvp .btn{margin-bottom:1rem}.w .rsvp .post{margin:1rem 0}
 .w-pink{--bg:#fff0f5;--fg:#6b2b46;--card:#fff;--acc:#d9598c;--btn:#c23c73;--bf:#fff;--head:"Dancing Script",cursive;--body:"Cormorant Garamond",serif;--hero:radial-gradient(circle at 50% 0,#fff 0,#ffd6e5 45%,#ffc2d8);--r:30px;--orn:"♡ ❀ ♡";font-size:20px}
 .w-pink h1{font-size:clamp(3.2rem,15vw,6rem)}.w-pink h2{font-size:2.8rem}.w-pink header>div{background:#ffffffb8;border:4px double #d9598c;border-radius:999px 999px 30px 30px;padding:4rem 1.2rem 2rem}.w-pink header.has-photo>div{color:#6b2b46}.w-pink header.has-photo h1 em{color:#c23c73}
+/* Section menu: one swipeable row (overrides the site-wide nav wrapping) */
+body .navwrap nav.wnav{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;max-width:none;min-height:0;margin:0;padding:.9rem 20px;gap:1.6rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.wnav a{flex:none}.wnav a:first-child{margin-left:auto}.wnav a:last-child{margin-right:auto}
+.navwrap.can .wnav{padding-right:120px}
+.navwrap .swipe{right:8px;top:50%;bottom:auto;transform:translateY(-50%);padding:.4rem .8rem;border-radius:99px;background:var(--btn);color:var(--bf);font:600 .9rem "Plus Jakarta Sans",system-ui,sans-serif}
+@media(prefers-reduced-motion:no-preference){.navwrap .swipe{animation:nudge 1.2s ease-in-out infinite}}
+@keyframes nudge{50%{margin-right:6px}}
+#site .w a.jump{color:#fff}
+.demobar{background:#1f4d3d;color:#fff;text-align:center;padding:12px 20px;font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}.demobar a{color:#fff}
+.demobar select{width:auto;min-height:40px;margin:.4rem 0 0 .4rem;padding:.3rem .8rem;border-radius:99px;font:600 15px "Plus Jakarta Sans",system-ui,sans-serif}
