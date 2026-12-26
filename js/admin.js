@@ -17,14 +17,14 @@ async function load() {
   if (r.error) return say(r.error.message === "Not authorised" ? "Not authorised. Log in with your admin account." : r.error.message);
   data = r.data; say(""); $("tools").hidden = false;
   const c = data.customers, live = c.filter(x => x.published).length;
-  $("stats").textContent = `${c.length} customers · ${c.filter(x => x.started).length} websites · ${live} published · ${c.filter(x => x.started && !x.published).length} unpublished · ${data.packages.map(p => p.name + ": " + c.filter(x => x.package === p.id).length).join(" · ")} · ${data.orders.length} TEST orders, ${money(data.orders.reduce((t, o) => t + o.amount_pence, 0))} test value (no real money)`;
+  $("stats").textContent = `${c.length} customers · ${c.filter(x => x.started).length} websites · ${live} published · ${c.filter(x => x.started && !x.published).length} unpublished · ${data.packages.map(p => p.name + ": " + c.filter(x => x.package === p.id).length).join(" · ")} · ${data.orders.filter(o => !o.is_test).length} paid orders, ${money(data.orders.filter(o => !o.is_test).reduce((t, o) => t + o.amount_pence, 0))} revenue · ${data.orders.filter(o => o.is_test).length} test orders`;
   $("prices").replaceChildren(...data.packages.map(p => {
     const label = make("label", p.name + " price (£)"), i = make("input"); i.type = "number"; i.min = 0; i.step = "0.01"; i.value = p.price_pence / 100;
     i.onchange = () => act("admin_set_price", { pack: p.id, pence: Math.round(i.value * 100) }); label.append(i); return label;
   }));
   const fill = (id, rows) => $(id).replaceChildren(...rows.map(t => make("li", t)));
   const day = v => new Date(v).toLocaleDateString("en-GB");
-  fill("orders", data.orders.slice(0, 30).map(o => `${day(o.created_at)} TEST ${o.package} ${money(o.amount_pence)} ${c.find(x => x.id === o.user_id)?.email || ""}`));
+  fill("orders", data.orders.slice(0, 30).map(o => `${day(o.created_at)} ${o.is_test ? "TEST " : ""}${o.package} ${money(o.amount_pence)} ${c.find(x => x.id === o.user_id)?.email || ""}`));
   fill("enquiries", data.enquiries.map(e => `${day(e.created_at)} ${e.name || ""} <${e.email}>: ${e.message}`));
   fill("emails", data.emails.map(e => `${day(e.created_at)} ${e.kind}: ${e.status}`));
   customers();

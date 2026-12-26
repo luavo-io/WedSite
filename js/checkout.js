@@ -16,17 +16,27 @@ async function show() {
       $("due").textContent = $("total").textContent = due;
       $("summary").hidden = false; $("summary").scrollIntoView({ behavior: "smooth" });
       $("pay").onclick = async () => {
-        $("pay").disabled = true;
-        const { error } = await db.rpc("test_checkout", { wanted: p.id });
-        $("pay").disabled = false;
-        if (error) return say(error.message);
-        $("summary").hidden = true; $("done").hidden = false; say("");
-        await show(); $("done").scrollIntoView({ behavior: "smooth" });
+        $("pay").disabled = true; say("Opening secure payment…");
+        try {
+          const { data } = await db.auth.getSession();
+          const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + data.session.access_token }, body: JSON.stringify({ package: p.id }) });
+          const out = await res.json();
+          if (!res.ok) throw new Error(out.error);
+          location.href = out.url;
+        } catch (e) { say(e.message || "Payment could not start."); $("pay").disabled = false; }
       };
     };
     card.append(el("h3", p.name), el("p", money(p.price_pence), "price"), list, b);
     return card;
   }));
-  $("orders").replaceChildren(...(orders.data || []).map(o => el("li", `TEST: ${o.package}, ${money(o.amount_pence)}, ${new Date(o.created_at).toLocaleDateString("en-GB")}`)));
+  $("orders").replaceChildren(...(orders.data || []).map(o => el("li", `${o.is_test ? "TEST: " : ""}${o.package}, ${money(o.amount_pence)}, ${new Date(o.created_at).toLocaleDateString("en-GB")}`)));
 }
-show().then(() => say("")).catch(e => say(e.message));
+// After Stripe returns, wait for the server to confirm before saying it worked.
+const paid = new URLSearchParams(location.search).get("paid");
+async function confirmPayment(tries) {
+  const m = await loadMine();
+  if (m.pack === paid) { say(""); $("done").hidden = false; return show(); }
+  if (!tries) return say("Your payment is still being confirmed. Refresh in a minute, and contact us if it doesn’t appear. Please don’t pay again.");
+  setTimeout(() => confirmPayment(tries - 1).catch(e => say(e.message)), 2000);
+}
+show().then(() => { say(paid ? "Confirming your payment…" : ""); if (paid) return confirmPayment(10); }).catch(e => say(e.message));
