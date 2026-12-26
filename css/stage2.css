@@ -78,3 +78,7 @@ body .navwrap nav.wnav{display:flex;flex-wrap:nowrap;justify-content:flex-start;
 #site .w a.jump{color:#fff}
 .demobar{background:#1f4d3d;color:#fff;text-align:center;padding:12px 20px;font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}.demobar a{color:#fff}
 .demobar select{width:auto;min-height:40px;margin:.4rem 0 0 .4rem;padding:.3rem .8rem;border-radius:99px;font:600 15px "Plus Jakarta Sans",system-ui,sans-serif}
+/* Date and time boxes stay inside the form on iPhone */
+fieldset{min-width:0}input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;text-align:left}
+input::-webkit-date-and-time-value{text-align:left}
+.item{border:1px solid var(--line);border-radius:14px;padding:.9rem;margin:.6rem 0}.item .tab{margin:0}
