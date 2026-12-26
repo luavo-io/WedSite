@@ -1,5 +1,11 @@
 let user, recovering = location.hash.includes("type=recovery");
-const say = t => { $("msg").textContent = t; $("msg").hidden = !t; };
+// Show messages next to what the person is using, e.g. under the password box.
+const say = t => {
+  const anchor = !$("auth").hidden ? $("password").closest("label") : !$("newpw").hidden ? $("password2").closest("label") : $("profile").lastElementChild;
+  anchor.after($("msg"));
+  $("msg").textContent = t; $("msg").hidden = !t;
+  if (t) $("msg").scrollIntoView({ block: "nearest" });
+};
 const here = location.origin + location.pathname;
 async function show() {
   const { data } = await db.auth.getSession();
@@ -41,6 +47,8 @@ else {
     say(error ? error.message : "Name saved.");
   };
   $("logout").onclick = async () => { await db.auth.signOut(); location.href = "index.html"; };
+  const linkError = new URLSearchParams(location.hash.slice(1)).get("error_description");
+  if (linkError) show().then(() => say(linkError + ". Please log in or request a new link."));
   db.auth.onAuthStateChange(event => { if (event === "PASSWORD_RECOVERY") { recovering = true; setTimeout(show); } });
   show();
 }
