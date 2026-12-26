@@ -25,6 +25,7 @@
   const link = (text, href, cls) => { const a = document.createElement("a"); a.textContent = text; a.href = href; a.className = cls; return a; };
   const session = db ? (await db.auth.getSession()).data.session : null;
   if (!session) {
+    nav.classList.add("ready");
     if (page !== "index") nav.replaceChildren(logo, link("Home", "index.html", "tab"));
     db?.auth.onAuthStateChange(event => { if (event === "SIGNED_IN") setTimeout(() => location.reload()); });
     return;
@@ -51,4 +52,5 @@
   nav.className = "bar";
   nav.replaceChildren(button, logo, page === "index" ? document.createElement("span") : link("Home", "index.html", "tab"));
   document.body.append(drawer); set(false); mark();
+  nav.classList.add("ready");
 })();
