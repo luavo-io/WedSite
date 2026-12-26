@@ -9,12 +9,12 @@ export default {
     if (!wedding && !share) return env.ASSETS.fetch(request);
     const page = await env.ASSETS.fetch(new Request(new URL(wedding ? "/site" : "/share", url)));
     const slug = wedding ? url.pathname.split("/")[2] : url.searchParams.get("w");
-    let title = "WedSite: Your Wedding Website";
+    let title = "WedWebsites: Your Wedding Website";
     try {
       const r = await fetch(SUPABASE + "/rest/v1/rpc/get_wedding", {
         method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ wanted: slug }) });
       const w = r.ok ? await r.json() : null;
-      if (w) title = `${w.data.p1} & ${w.data.p2}’s WedSite`;
+      if (w) title = `${w.data.p1} & ${w.data.p2}’s WedWebsites`;
     } catch (e) {}
     const safe = title.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
     return new HTMLRewriter()
