@@ -1,7 +1,7 @@
 {
-  "name": "wedsite",
+  "name": "wedwebsites",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "main": "worker.js",
-  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/wedding/*", "/share", "/share.html"] }
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*", "/wedding/*", "/share", "/share.html"] }
 }
