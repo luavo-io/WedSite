@@ -27,5 +27,5 @@ function renderWedding(d, design, main, extras) {
 if (typeof MutationObserver !== "undefined") {
   const check = () => document.querySelectorAll(".navwrap").forEach(w => { const n = w.firstElementChild; w.classList.toggle("can", n.scrollWidth - n.clientWidth - n.scrollLeft > 4); });
   new MutationObserver(check).observe(document.documentElement, { childList: true, subtree: true });
-  addEventListener("scroll", check, true); addEventListener("resize", check);
+  addEventListener("scroll", check, true); addEventListener("resize", check); addEventListener("load", check); document.fonts?.ready.then(check);
 }
