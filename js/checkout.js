@@ -16,6 +16,8 @@ async function show() {
       $("due").textContent = $("total").textContent = due;
       $("summary").hidden = false; $("summary").scrollIntoView({ behavior: "smooth" });
       $("pay").onclick = async () => {
+        if (!$("agree").checked) { $("agreemsg").textContent = "Please tick the box to agree before paying."; return; }
+        $("agreemsg").textContent = "";
         $("pay").disabled = true; say("Opening secure payment…");
         try {
           const { data } = await db.auth.getSession();
