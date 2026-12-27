@@ -1,6 +1,6 @@
 (async () => {
   const page = location.pathname.split("/").pop().replace(".html", "") || "index";
-  const dash = ["dashboard", "create-wedding", "wedding", "guests", "manage", "extras", "notifications"].includes(page);
+  const dash = ["dashboard", "create-wedding", "wedding", "orders", "guests", "manage", "extras", "notifications"].includes(page);
   const current = () => location.hash.slice(1) || (page === "manage" ? "meals" : "overview");
   const mark = () => document.querySelectorAll(".drawer a").forEach(a => {
     const [p, h] = a.getAttribute("href").split("#");
@@ -18,7 +18,7 @@
     document.querySelectorAll("footer, .foot").forEach(e => e.remove());
     const f = document.createElement("div");
     f.className = "foot";
-    f.innerHTML = '<div class="cols"><div><h3>WedWebsites</h3><p>Your love story, online.</p></div><div><h3>Explore</h3><a href="index.html">Home</a><a href="index.html#pricing">Packages</a><a href="account.html">My account</a></div><div><h3>Help</h3><a href="support.html">Contact us</a><a href="legal.html#privacy">Privacy policy</a><a href="legal.html#terms">Terms and conditions</a></div></div><p class="base">© ' + new Date().getFullYear() + ' WedWebsites</p>';
+    f.innerHTML = '<div class="cols"><div><h3>WedHub</h3><p>Your all-in-one Wedding Website</p></div><div><h3>Explore</h3><a href="index.html">Home</a><a href="index.html#pricing">Packages</a><a href="account.html">My account</a></div><div><h3>Help</h3><a href="support.html">Contact us</a><a href="legal.html#privacy">Privacy policy</a><a href="legal.html#terms">Terms and conditions</a></div></div>';
     document.body.append(f);
   }
   const nav = document.querySelector("nav"), logo = nav.querySelector(".logo");
@@ -37,7 +37,7 @@
     items = [["Overview", "dashboard.html"], ["Website and QR code", "dashboard.html#website"], ["Edit details", "create-wedding.html"], ["Guests", "guests.html"],
       ...(plus ? [["Meals", "manage.html#meals"], ["Photos and guestbook", "manage.html#photos"], ["Gifts and extras", "extras.html"]] : []),
       ...(pack === "deluxe" ? [["Seating plan", "manage.html#seating"]] : []),
-      ["Emails", "notifications.html"]];
+      ["Emails", "notifications.html"], ["Order history", "orders.html"]];
   }
   const drawer = document.createElement("aside"), button = document.createElement("button"), out = document.createElement("button");
   drawer.className = "drawer";

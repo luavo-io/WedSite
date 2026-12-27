@@ -7,3 +7,4 @@ async function getPackages() {
   const { data } = await db.from("packages").select("*").order("rank");
   return data || [];
 }
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "";

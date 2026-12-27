@@ -9,7 +9,7 @@ function draw() {
   $("stats").textContent = `${n("attending") + n("declining")} replies · ${n("attending")} attending (${people} with plus-ones, children extra) · ${n("declining")} declining · ${n("awaiting")} awaiting`;
   $("list").replaceChildren(...shown().map(g => {
     const card = document.createElement("div"); card.className = "card";
-    const h = document.createElement("h3"); h.textContent = `${g.name} (${g.status})`; card.append(h);
+    const h = document.createElement("h3"); h.textContent = `${g.name} (${cap(g.status)})`; card.append(h);
     details(g).forEach(t => { const p = document.createElement("p"); p.textContent = t; card.append(p); });
     const b = document.createElement("button"); b.className = "btn"; b.textContent = "Remove";
     b.onclick = async () => {

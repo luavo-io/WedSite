@@ -18,7 +18,7 @@ async function load() {
   $("posts").replaceChildren(...await Promise.all(posts.map(async p => {
     const card = make("div", "", "card");
     card.dataset.kind = p.kind;
-    card.append(make("h3", `${p.kind === "photo" ? "Photo" : "Message"} from ${p.name || "a guest"} (${p.status})`));
+    card.append(make("h3", `${p.kind === "photo" ? "Photo" : "Message"} from ${p.name || "a guest"} (${cap(p.status)})`));
     if (p.path) {
       const url = await guestUrl(p.path), img = make("img"); img.src = url; img.alt = "Guest photo"; img.style.maxWidth = "100%";
       const a = make("a", "Download"); a.href = url + "&download="; card.append(img, a);

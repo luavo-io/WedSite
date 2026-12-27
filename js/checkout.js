@@ -3,7 +3,6 @@ const features = { essential: ["Wedding website and countdown", "RSVP form and g
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 async function show() {
   const m = await loadMine(), packs = await getPackages();
-  const orders = await db.from("orders").select("*").order("created_at", { ascending: false });
   const current = packs.find(p => p.id === m.pack);
   $("plans").replaceChildren(...packs.map(p => {
     const card = el("div", "", "card plan"), list = el("ul"), b = el("button", p.id === m.pack ? "Your package" : current && p.rank < current.rank ? "Included" : "Select", "btn");
@@ -31,7 +30,6 @@ async function show() {
     card.append(el("h3", p.name), el("p", money(p.price_pence), "price"), list, b);
     return card;
   }));
-  $("orders").replaceChildren(...(orders.data || []).map(o => el("li", `${o.is_test ? "TEST: " : ""}${o.package}, ${money(o.amount_pence)}, ${new Date(o.created_at).toLocaleDateString("en-GB")}`)));
 }
 // After Stripe returns, wait for the server to confirm before saying it worked.
 const paid = new URLSearchParams(location.search).get("paid");

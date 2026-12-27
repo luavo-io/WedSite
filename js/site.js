@@ -7,7 +7,7 @@
   if (!w) return note("This wedding website isn’t available.");
   const d = w.data;
   const [main, storyUrl, ...extras] = await Promise.all([d.main, d.storyPhoto, ...(d.extras || [])].map(photoUrl));
-  document.title = `${d.p1} & ${d.p2}’s WedWebsites`;
+  document.title = `${d.p1} & ${d.p2}’s WedHub`;
   document.getElementById("site").innerHTML = renderWedding({ ...d, storyUrl }, w.design, main, extras);
   if (w.deluxe) document.querySelector("#site .w").classList.add("deluxe");
   rsvpForm(slug, d, w.full);
@@ -27,7 +27,7 @@
   }
   if (w.full) await showPosts(slug);
   const page = document.querySelector("#site .w"), made = document.createElement("p");
-  made.className = "made"; made.textContent = "Made with WedWebsites";
+  made.className = "made"; made.textContent = "Made with WedHub";
   page.append(made);
   const links = document.querySelector("#site .wnav");
   if (links) for (const [id, label] of [["guestbook", "Guestbook"], ["rsvp", "RSVP"]]) if (document.getElementById(id)) links.insertAdjacentHTML("beforeend", `<a href="#${id}">${label}</a>`);

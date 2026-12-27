@@ -6,7 +6,7 @@ function customers() {
   const q = $("search").value.toLowerCase();
   $("customers").replaceChildren(...data.customers.filter(c => `${c.email} ${c.full_name} ${c.slug}`.toLowerCase().includes(q)).map(c => {
     const d = make("div", "", "card"), b = make("button", c.disabled ? "Enable" : "Disable", "btn");
-    d.append(make("h3", c.full_name || c.email), make("p", `${c.email} · ${c.package || "no package"} · ${c.published ? "published" : c.started ? "draft" : "not started"}${c.disabled ? " · DISABLED" : ""}`));
+    d.append(make("h3", c.full_name || c.email), make("p", `${c.email} · ${cap(c.package) || "No package"} · ${c.published ? "Published" : c.started ? "Draft" : "Not started"}${c.disabled ? " · DISABLED" : ""}`));
     if (c.published) { const a = make("a", "View website"); a.href = "/wedding/" + c.slug; d.append(a, make("br")); }
     b.onclick = () => act("admin_set_disabled", { uid: c.id, off: !c.disabled }); d.append(b); return d;
   }));
@@ -24,9 +24,9 @@ async function load() {
   }));
   const fill = (id, rows) => $(id).replaceChildren(...rows.map(t => make("li", t)));
   const day = v => new Date(v).toLocaleDateString("en-GB");
-  fill("orders", data.orders.slice(0, 30).map(o => `${day(o.created_at)} ${o.is_test ? "TEST " : ""}${o.package} ${money(o.amount_pence)} ${c.find(x => x.id === o.user_id)?.email || ""}`));
+  fill("orders", data.orders.slice(0, 30).map(o => `${day(o.created_at)} ${o.is_test ? "Test: " : ""}${cap(o.package)} ${money(o.amount_pence)} ${c.find(x => x.id === o.user_id)?.email || ""}`));
   fill("enquiries", data.enquiries.map(e => `${day(e.created_at)} ${e.name || ""} <${e.email}>: ${e.message}`));
-  fill("emails", data.emails.map(e => `${day(e.created_at)} ${e.kind}: ${e.status}`));
+  fill("emails", data.emails.map(e => `${day(e.created_at)} ${cap(e.kind)}: ${cap(e.status)}`));
   customers();
 }
 $("search").oninput = () => data && customers();
