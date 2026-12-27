@@ -1,3 +1,4 @@
+import { sendNotifications } from "./email.js";
 // Puts the couple's names into link previews (apps don't run page scripts).
 const SUPABASE = "https://ziiaamlzzyampvmycoav.supabase.co";
 const KEY = "sb_publishable_kplPb7lw9rjBoxvUqrAAAw_K4z77juT"; // public key, safe here
@@ -52,6 +53,7 @@ async function webhook(request, env) {
 }
 
 export default {
+  async scheduled(event, env, ctx) { ctx.waitUntil(sendNotifications(env, event.scheduledTime)); },
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === "POST" && url.pathname === "/api/checkout") return checkout(request, env, url);
