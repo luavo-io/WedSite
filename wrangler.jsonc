@@ -1,5 +1,5 @@
 {
-  "name": "wedwebsites",
+  "name": "wedwebsite",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "main": "worker.js",
