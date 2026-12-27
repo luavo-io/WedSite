@@ -24,7 +24,7 @@ async function checkout(request, env, url) {
       mode: "payment", client_reference_id: user.id, customer_email: user.email, "metadata[package]": next.id,
       "line_items[0][quantity]": "1", "line_items[0][price_data][currency]": "gbp",
       "line_items[0][price_data][unit_amount]": String(next.price_pence - (now?.price_pence || 0)),
-      "line_items[0][price_data][product_data][name]": "WedWebsites " + next.name + (now ? " upgrade" : " package"),
+      "line_items[0][price_data][product_data][name]": "WedHub " + next.name + (now ? " upgrade" : " package"),
       success_url: url.origin + "/checkout?paid=" + next.id, cancel_url: url.origin + "/checkout"
     })
   });
@@ -63,12 +63,12 @@ export default {
     if (!wedding && !share) return env.ASSETS.fetch(request);
     const page = await env.ASSETS.fetch(new Request(new URL(wedding ? "/site" : "/share", url)));
     const slug = wedding ? url.pathname.split("/")[2] : url.searchParams.get("w");
-    let title = "WedWebsites: Your Wedding Website";
+    let title = "WedHub: Your all-in-one Wedding Website";
     try {
       const r = await fetch(SUPABASE + "/rest/v1/rpc/get_wedding", {
         method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ wanted: slug }) });
       const w = r.ok ? await r.json() : null;
-      if (w) title = `${w.data.p1} & ${w.data.p2}’s WedWebsites`;
+      if (w) title = `${w.data.p1} & ${w.data.p2}’s WedHub`;
     } catch (e) {}
     const safe = title.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
     return new HTMLRewriter()

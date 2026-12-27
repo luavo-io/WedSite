@@ -4,7 +4,7 @@ const SUPABASE = "https://ziiaamlzzyampvmycoav.supabase.co";
 const SITE = "https://wedwebsite.wedwebsites.workers.dev";
 const validEmail = v => /^[^@\s<>,;]+@[^@\s<>,;]+\.[^@\s<>,;]+$/.test(v || "");
 
-async function mailer(user, pass) {
+async function mailer(user, pass, SITE_URL) {
   const socket = connect({ hostname: "smtp.gmail.com", port: 465 }, { secureTransport: "on" });
   const writer = socket.writable.getWriter(), reader = socket.readable.getReader();
   const enc = new TextEncoder(), dec = new TextDecoder();
@@ -19,7 +19,7 @@ async function mailer(user, pass) {
   };
   const say = async (line, code) => { await writer.write(enc.encode(line + "\r\n")); await expect(code); };
   await expect(220);
-  await say("EHLO wedwebsites", 250);
+  await say("EHLO wedhub", 250);
   await say("AUTH PLAIN " + btoa("\0" + user + "\0" + pass.replace(/\s/g, "")), 235);
   return {
     async send(to, subject, lines) {
@@ -27,7 +27,7 @@ async function mailer(user, pass) {
       await say(`MAIL FROM:<${user}>`, 250);
       await say(`RCPT TO:<${to}>`, 250);
       await say("DATA", 354);
-      await say([`From: WedWebsites <${user}>`, `To: <${to}>`, `Subject: ${subject}`, "Content-Type: text/plain; charset=utf-8", "", ...lines, "", "See the details: " + SITE + "/dashboard", "Change these emails: " + SITE + "/notifications", "."].join("\r\n"), 250);
+      await say([`From: WedHub <${user}>`, `To: <${to}>`, `Subject: ${subject}`, "Content-Type: text/plain; charset=utf-8", "", ...lines, "", "See the details: " + SITE_URL + "/dashboard", "Change these emails: " + SITE_URL + "/notifications", "."].join("\r\n"), 250);
     },
     async close() { try { await writer.write(enc.encode("QUIT\r\n")); await socket.close(); } catch (e) {} }
   };
@@ -52,7 +52,7 @@ export async function sendNotifications(env, when) {
   for (const id of [...new Set(rows.map(r => r.user_id))].slice(0, 20)) {
     const mine = rows.filter(r => r.user_id === id), counts = {};
     mine.forEach(r => counts[r.kind] = (counts[r.kind] || 0) + 1);
-    jobs.push({ to: byUser[id].email, subject: "New activity on your wedding website", lines: ["Here is what's new:", ...Object.entries(counts).map(([k, n]) => `${k}: ${n}`)], ids: mine.map(r => r.id) });
+    jobs.push({ to: byUser[id].email, subject: "New activity on your wedding website", lines: ["Here is what's new:", ...Object.entries(counts).map(([k, n]) => `${k.charAt(0).toUpperCase() + k.slice(1)}: ${n}`)], ids: mine.map(r => r.id) });
   }
   if (weekly) {
     for (const p of prefs.filter(p => validEmail(p.email) && (p.weekly || p.reminders)).slice(0, 15)) {
@@ -63,7 +63,7 @@ export async function sendNotifications(env, when) {
     }
   }
   if (!jobs.length) return;
-  const mail = await mailer(env.GMAIL_USER, env.GMAIL_APP_PASSWORD);
+  const mail = await mailer(env.GMAIL_USER, env.GMAIL_APP_PASSWORD, env.SITE_URL || SITE);
   for (const job of jobs) {
     let status = "sent";
     try { await mail.send(job.to, job.subject, job.lines); } catch (e) { console.log(e.message); status = "failed"; }
