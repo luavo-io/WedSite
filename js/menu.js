@@ -1,6 +1,6 @@
 (async () => {
   const page = location.pathname.split("/").pop().replace(".html", "") || "index";
-  const dash = ["dashboard", "create-wedding", "wedding", "orders", "guests", "manage", "extras", "notifications"].includes(page);
+  const dash = ["dashboard", "create-wedding", "wedding", "guests", "manage", "extras", "notifications"].includes(page);
   const current = () => location.hash.slice(1) || (page === "manage" ? "meals" : "overview");
   const mark = () => document.querySelectorAll(".drawer a").forEach(a => {
     const [p, h] = a.getAttribute("href").split("#");
@@ -30,14 +30,14 @@
     db?.auth.onAuthStateChange(event => { if (event === "SIGNED_IN") setTimeout(() => location.reload()); });
     return;
   }
-  let items = [["Dashboard", "dashboard.html"], ["My account", "account.html"], ["Package and billing", "checkout.html"], ["Help", "support.html"]];
+  let items = [["Dashboard", "dashboard.html"], ["My account", "account.html"], ["Package and billing", "checkout.html"], ["Order history", "orders.html"], ["Help", "support.html"]];
   if (dash) {
     const { data } = await db.from("profiles").select("package").single();
     const pack = data?.package, plus = pack === "premium" || pack === "deluxe";
     items = [["Overview", "dashboard.html"], ["Website and QR code", "dashboard.html#website"], ["Edit details", "create-wedding.html"], ["Guests", "guests.html"],
       ...(plus ? [["Meals", "manage.html#meals"], ["Photos and guestbook", "manage.html#photos"], ["Gifts and extras", "extras.html"]] : []),
       ...(pack === "deluxe" ? [["Seating plan", "manage.html#seating"]] : []),
-      ["Emails", "notifications.html"], ["Order history", "orders.html"]];
+      ["Emails", "notifications.html"]];
   }
   const drawer = document.createElement("aside"), button = document.createElement("button"), out = document.createElement("button");
   drawer.className = "drawer";
