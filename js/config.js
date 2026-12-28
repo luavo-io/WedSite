@@ -3,5 +3,5 @@
 window.WEDSITE = {
   supabaseUrl: "https://ziiaamlzzyampvmycoav.supabase.co",
   supabaseKey: "sb_publishable_kplPb7lw9rjBoxvUqrAAAw_K4z77juT",
-  contactEmail: "you@example.com"
+  contactEmail: "support.wedhub@gmail.com"
 };
