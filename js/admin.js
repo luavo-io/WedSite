@@ -4,11 +4,22 @@ let data;
 async function act(fn, args) { const { error } = await db.rpc(fn, args); if (error) say(error.message); else load(); }
 function customers() {
   const q = $("search").value.toLowerCase();
-  $("customers").replaceChildren(...data.customers.filter(c => `${c.email} ${c.full_name} ${c.slug}`.toLowerCase().includes(q)).map(c => {
+  $("customers").replaceChildren(...data.customers.filter(c => `${c.email} ${c.full_name || ""} ${c.couple || ""} ${c.slug || ""}`.toLowerCase().includes(q)).map(c => {
     const d = make("div", "", "card"), b = make("button", c.disabled ? "Enable" : "Disable", "btn");
     d.append(make("h3", c.full_name || c.email), make("p", `${c.email} · ${cap(c.package) || "No package"} · ${c.published ? "Published" : c.started ? "Draft" : "Not started"}${c.disabled ? " · DISABLED" : ""}`));
     if (c.published) { const a = make("a", "View website"); a.href = "/wedding/" + c.slug; d.append(a, make("br")); }
-    b.onclick = () => act("admin_set_disabled", { uid: c.id, off: !c.disabled }); d.append(b); return d;
+    b.onclick = () => act("admin_set_disabled", { uid: c.id, off: !c.disabled }); d.append(b);
+    if (c.couple) d.querySelector("h3").after(make("p", "Couple: " + c.couple));
+    if (c.package || c.held_package) {
+      const off = !!c.package, label = off ? "Remove package" : "Restore " + cap(c.held_package) + " package";
+      const pb = make("button", label, "btn alt");
+      pb.onclick = () => {
+        if (pb.textContent === label) return pb.textContent = "Tap again to confirm";
+        act("admin_set_package_off", { uid: c.id, off });
+      };
+      d.append(pb);
+    }
+    return d;
   }));
 }
 async function load() {
