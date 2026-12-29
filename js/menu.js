@@ -39,6 +39,8 @@
       ...(pack === "deluxe" ? [["Seating plan", "manage.html#seating"]] : []),
       ["Emails", "notifications.html"]];
   }
+  const { data: boss } = await db.rpc("am_admin");
+  if (boss) items.push(["Admin", "admin.html"]);
   const drawer = document.createElement("aside"), button = document.createElement("button"), out = document.createElement("button");
   drawer.className = "drawer";
   drawer.append(...items.map(([n, h]) => link(n, h, "")), dash ? link("← Back to my account", "account.html", "back") : out);

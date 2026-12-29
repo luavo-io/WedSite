@@ -19,6 +19,24 @@ function customers() {
       };
       d.append(pb);
     }
+    const rank = id => data.packages.find(p => p.id === id)?.rank || 0;
+    const higher = data.packages.filter(p => p.rank > rank(c.package || c.held_package));
+    if (higher.length) {
+      const label = make("label", "Upgrade for free"), s = make("select");
+      s.append(new Option("Choose a package", ""), ...higher.map(p => new Option(p.name, p.id)));
+      const ub = make("button", "Give free upgrade", "btn alt");
+      s.onchange = () => ub.textContent = "Give free upgrade";
+      ub.onclick = () => {
+        if (!s.value) return say("Choose a package first.");
+        if (ub.textContent === "Give free upgrade") return ub.textContent = "Tap again to confirm";
+        act("admin_upgrade", { uid: c.id, pack: s.value });
+      };
+      label.append(s); d.append(label, ub);
+    }
+    const mine = data.orders.filter(o => o.user_id === c.id), history = make("details"), list = make("ul");
+    history.append(make("summary", `Order history (${mine.length})`), list);
+    list.append(...mine.map(o => make("li", `${new Date(o.created_at).toLocaleDateString("en-GB")} · ${cap(o.package)} · ${o.amount_pence ? money(o.amount_pence) : "Free"}${o.is_test ? " · Test" : ""}`)));
+    d.append(history);
     return d;
   }));
 }
@@ -28,7 +46,7 @@ async function load() {
   if (r.error) return say(r.error.message === "Not authorised" ? "Not authorised. Log in with your admin account." : r.error.message);
   data = r.data; say(""); $("tools").hidden = false;
   const c = data.customers, live = c.filter(x => x.published).length;
-  $("stats").textContent = `${c.length} customers · ${c.filter(x => x.started).length} websites · ${live} published · ${c.filter(x => x.started && !x.published).length} unpublished · ${data.packages.map(p => p.name + ": " + c.filter(x => x.package === p.id).length).join(" · ")} · ${data.orders.filter(o => !o.is_test).length} paid orders, ${money(data.orders.filter(o => !o.is_test).reduce((t, o) => t + o.amount_pence, 0))} revenue · ${data.orders.filter(o => o.is_test).length} test orders`;
+  $("stats").textContent = `${c.length} customers · ${c.filter(x => x.started).length} websites · ${live} published · ${c.filter(x => x.started && !x.published).length} unpublished · ${data.packages.map(p => p.name + ": " + c.filter(x => x.package === p.id).length).join(" · ")} · ${data.orders.filter(o => !o.is_test && o.amount_pence).length} paid orders, ${money(data.orders.filter(o => !o.is_test).reduce((t, o) => t + o.amount_pence, 0))} revenue · ${data.orders.filter(o => o.is_test).length} test orders`;
   $("prices").replaceChildren(...data.packages.map(p => {
     const label = make("label", p.name + " price (£)"), i = make("input"); i.type = "number"; i.min = 0; i.step = "0.01"; i.value = p.price_pence / 100;
     i.onchange = () => act("admin_set_price", { pack: p.id, pence: Math.round(i.value * 100) }); label.append(i); return label;
