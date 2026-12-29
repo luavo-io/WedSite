@@ -22,12 +22,12 @@ async function mailer(user, pass, SITE_URL) {
   await say("EHLO wedhub", 250);
   await say("AUTH PLAIN " + btoa("\0" + user + "\0" + pass.replace(/\s/g, "")), 235);
   return {
-    async send(to, subject, lines) {
+    async send(to, subject, lines, account) {
       await say("RSET", 250);
       await say(`MAIL FROM:<${user}>`, 250);
       await say(`RCPT TO:<${to}>`, 250);
       await say("DATA", 354);
-      await say([`From: WedHub <${user}>`, `To: <${to}>`, `Subject: ${subject}`, "Content-Type: text/plain; charset=utf-8", "", ...lines, "", "See the details: " + SITE_URL + "/dashboard", "Change these emails: " + SITE_URL + "/notifications", "."].join("\r\n"), 250);
+      await say([`From: WedHub <${user}>`, `To: <${to}>`, `Subject: ${subject}`, "Content-Type: text/plain; charset=utf-8", "", ...lines, ...(account ? [] : ["", "See the details: " + SITE_URL + "/dashboard", "Change these emails: " + SITE_URL + "/notifications"]), "."].join("\r\n"), 250);
     },
     async close() { try { await writer.write(enc.encode("QUIT\r\n")); await socket.close(); } catch (e) {} }
   };
@@ -62,11 +62,20 @@ export async function sendNotifications(env, when) {
       else if (n("awaiting")) jobs.push({ to: p.email, subject: "Guests still to reply", lines: [`${n("awaiting")} invited guests haven't replied yet.`] });
     }
   }
+  // Purchase and publish emails.
+  const site = env.SITE_URL || SITE, name = p => p.charAt(0).toUpperCase() + p.slice(1);
+  for (const row of await api("rpc/account_emails", { method: "POST", body: "{}" }).catch(() => [])) {
+    const [type, value, pence] = row.kind.split(":");
+    const job = type === "published"
+      ? { subject: "Your wedding website is live", lines: ["Congratulations, your website is published.", "", "Share this link with your guests:", `${site}/wedding/${value}`, "", "Get your QR code here:", `${site}/dashboard`] }
+      : { subject: `Your WedHub ${name(value)} package`, lines: [type === "free" ? `The ${name(value)} package has been added to your account at no charge.` : `Thank you. We received your payment of GBP ${(pence / 100).toFixed(2)} for the ${name(value)} package.`, "", "Start building your website:", `${site}/dashboard`, "", "Questions? Email support.wedhub@gmail.com", `Terms and refunds: ${site}/legal`] };
+    jobs.push({ ...job, to: row.email, ids: [row.id], account: true });
+  }
   if (!jobs.length) return;
   const mail = await mailer(env.GMAIL_USER, env.GMAIL_APP_PASSWORD, env.SITE_URL || SITE);
   for (const job of jobs) {
     let status = "sent";
-    try { await mail.send(job.to, job.subject, job.lines); } catch (e) { console.log(e.message); status = "failed"; }
+    try { await mail.send(job.to, job.subject, job.lines, job.account); } catch (e) { console.log(e.message); status = "failed"; }
     if (job.ids) await api(`email_log?id=in.(${job.ids.join(",")})`, { method: "PATCH", body: JSON.stringify({ status }) });
   }
   await mail.close();
