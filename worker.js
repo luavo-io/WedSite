@@ -12,9 +12,10 @@ async function checkout(request, env, url) {
   if (!who.ok) return reply({ error: "Please log in again." }, 401);
   const user = await who.json();
   const { package: wanted } = await request.json().catch(() => ({}));
-  const [packs, profiles] = await Promise.all([rest(env, "packages?select=*"), rest(env, "profiles?select=package&id=eq." + user.id)]);
+  const [packs, profiles] = await Promise.all([rest(env, "packages?select=*"), rest(env, "profiles?select=package,held_package&id=eq." + user.id)]);
   if (!packs.ok || !profiles.ok) return reply({ error: "Could not load your account." }, 502);
   const list = await packs.json(), mine = (await profiles.json())[0];
+  if (mine?.held_package) return reply({ error: "Your package is on hold. Please contact support." }, 403);
   const next = list.find(p => p.id === wanted), now = list.find(p => p.id === mine?.package);
   if (!next || !mine || (now && next.rank <= now.rank)) return reply({ error: "That package isn’t available for your account." }, 400);
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
