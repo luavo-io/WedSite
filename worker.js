@@ -57,6 +57,8 @@ export default {
   async scheduled(event, env, ctx) { ctx.waitUntil(sendNotifications(env, event.scheduledTime)); },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/robots.txt") return new Response("User-agent: *\nAllow: /\nSitemap: " + url.origin + "/sitemap.xml\n");
+    if (url.pathname === "/sitemap.xml") return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['/', '/example', '/wedding-rsvp-wording', '/what-to-put-on-a-wedding-website', '/online-vs-paper-rsvp'].map(p => "<url><loc>" + url.origin + p + "</loc></url>").join("") + "</urlset>", { headers: { "Content-Type": "application/xml" } });
     if (request.method === "POST" && url.pathname === "/api/checkout") return checkout(request, env, url);
     if (request.method === "POST" && url.pathname === "/api/stripe-webhook") return webhook(request, env);
     const wedding = url.pathname.startsWith("/wedding/");

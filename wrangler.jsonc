@@ -4,5 +4,5 @@
   "workers_dev": true,
   "main": "worker.js",
   "triggers": { "crons": ["*/5 * * * *"] },
-  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*", "/wedding/*", "/share", "/share.html"] }
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*", "/robots.txt", "/sitemap.xml", "/wedding/*", "/share", "/share.html"] }
 }
