@@ -26,11 +26,22 @@
   const session = db ? (await db.auth.getSession()).data.session : null;
   if (!session) {
     nav.classList.add("ready");
-    if (page !== "index") nav.replaceChildren(logo, link("Home", "index.html", "tab"));
+    // Signed-out visitors get a menu too.
+    const side = document.createElement("aside"), burger = document.createElement("button");
+    side.className = "drawer";
+    side.append(...[["Home", "index.html"], ["Example website", "example.html"], ["Packages and prices", "index.html#pricing"], ["Wedding guides", "guides.html"], ["RSVP wording tool", "rsvp-wording-generator.html"], ["Help and contact", "support.html"], ["Log in", "account.html#login"], ["Sign up", "account.html#register"]].map(([n, h]) => link(n, h, "")));
+    burger.type = "button"; burger.className = "tab"; burger.textContent = "☰ Menu";
+    const show = open => { side.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+    burger.onclick = e => { e.stopPropagation(); show(!side.classList.contains("open")); };
+    document.addEventListener("click", e => { if (!side.contains(e.target) || e.target.closest("a")) show(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") show(false); });
+    nav.className = "bar";
+    nav.replaceChildren(burger, logo, page === "index" ? link("Sign up", "account.html#register", "btn") : link("Home", "index.html", "tab"));
+    document.body.append(side); show(false);
     db?.auth.onAuthStateChange(event => { if (event === "SIGNED_IN") setTimeout(() => location.reload()); });
     return;
   }
-  let items = [["Dashboard", "dashboard.html"], ["My account", "account.html"], ["Package and billing", "checkout.html"], ["Order history", "orders.html"], ["Help", "support.html"]];
+  let items = [["Dashboard", "dashboard.html"], ["My account", "account.html"], ["Package and billing", "checkout.html"], ["Order history", "orders.html"], ["Example website", "example.html"], ["Wedding guides", "guides.html"], ["RSVP wording tool", "rsvp-wording-generator.html"], ["Help", "support.html"]];
   if (dash) {
     const { data } = await db.from("profiles").select("package").single();
     const pack = data?.package, plus = pack === "premium" || pack === "deluxe";
