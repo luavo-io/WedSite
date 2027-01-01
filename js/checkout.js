@@ -1,5 +1,5 @@
 const say = t => $("msg").textContent = t;
-const features = { essential: ["Wedding website and countdown", "RSVP form and guest list", "Unique link and QR code"], premium: ["Everything in Essential", "Meals and dietary needs", "Photos, guestbook and gift list"], deluxe: ["Everything in Premium", "Seating plan", "Welcome message and extra pages"] };
+const features = { essential: ["Wedding website and countdown", "RSVP form and guest list", "Unique link and QR code"], premium: ["Everything in Essential", "Meals and dietary needs", "Add to calendar button", "Photos, guestbook and gift list"], deluxe: ["Everything in Premium", "Seating plan and Find your table", "Welcome message and extra pages"] };
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 async function show() {
   const m = await loadMine(), packs = await getPackages();
