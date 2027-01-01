@@ -22,7 +22,7 @@ async function guestExtras(slug, d, w) {
     e.preventDefault();
     const out = f.querySelector("[role=status]");
     const { data, error } = await db.rpc("find_table", { wanted: slug, who: f.elements.who.value });
-    out.textContent = error ? "Something went wrong. Please try again." : data ? "You’re on table: " + data : "We couldn’t find that name. Try your full name, or ask the couple.";
+    out.textContent = error ? "Something went wrong. Please try again." : data ? `You’re on table: ${data.table}.${data.with.length ? " With: " + data.with.join(", ") + "." : ""}` : "We couldn’t find that name. Try your full name, or ask the couple.";
   };
   document.querySelector("#site .w").append(f);
 }
