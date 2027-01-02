@@ -20,10 +20,10 @@
     const header = document.querySelector("#site header div");
     header.append(make("jump"), note);
     document.body.append(float);
-    // Hide the floating button while the top button or the form is on screen.
-    const seen = new Map();
-    const watch = new IntersectionObserver(list => { list.forEach(e => seen.set(e.target, e.isIntersecting)); float.hidden = [...seen.values()].some(Boolean); });
-    watch.observe(header.querySelector(".jump")); watch.observe(form);
+    // Show the floating button only between the top button and the RSVP form.
+    const top = header.querySelector(".jump");
+    const place = () => float.hidden = top.getBoundingClientRect().bottom > 0 || form.getBoundingClientRect().top < innerHeight;
+    addEventListener("scroll", place, { passive: true }); addEventListener("resize", place); place();
   }
   if (w.full) await showPosts(slug);
   const page = document.querySelector("#site .w"), made = document.createElement("p");
