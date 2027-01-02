@@ -66,8 +66,4 @@ body.home section h2.c{margin-bottom:1.75rem}
 .site.pink{background:radial-gradient(circle at 50% 0,#fff,#ffd6e5 60%,#ffc2d8);color:#6b2b46;font-family:"Cormorant Garamond",serif;border:4px double #d9598c}.site.pink h2{font-family:"Dancing Script",cursive;font-size:2.6rem}
 .row.swiper{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scroll-snap-type:x proximity;padding:4px;margin-bottom:.3rem;-webkit-overflow-scrolling:touch}.swiper .tab{flex:none;scroll-snap-align:start}
 .swipehint{text-align:center;color:var(--green);font-size:.9rem;font-weight:600;margin:0}@media(min-width:900px){.swipehint{display:none}}
-/* Hide the fallback header and "Loading" text while the page starts up */
-@keyframes appear{from{visibility:hidden}to{visibility:visible}}
-nav:not(.wnav):not(.ready)>:not(.logo){animation:appear 3s step-end}
-#msg{animation:appear .8s step-end}
 @media(max-width:480px){.logo{font-size:1.15rem}nav .links{gap:.4rem}}
